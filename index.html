@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4faf5"><meta name="description" content="Arafat Voice Caller - Voice Studio">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>Arafat Voice Caller</title>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="brandmark">AV</div>
+  <div class="brand"><h1 id="brandTitle">Arafat Voice Caller</h1><p>Smart Calling Assistant</p></div>
+  <button class="iconbtn" id="settingsOpen" aria-label="Settings">⚙</button>
+</header>
+<nav class="topnav" aria-label="প্রধান মেনু"><a class="active" href="#top">⌂ <small>হোম</small></a><a href="#recordings">♫ <small>ভয়েস</small></a><a href="#recordings">▤ <small>লাইব্রেরি</small></a><button id="settingsNav">⚙ <small>সেটিংস</small></button></nav>
+<main>
+  <section class="welcome panel">
+    <div><span class="eyebrow">WELCOME</span><h2>তোমার ভয়েস, তোমার স্টুডিও</h2><p>নিজের অডিও রেকর্ড, সংরক্ষণ ও শুনে দেখো।</p></div>
+    <div class="soundorb">♫</div>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><h2>কলিং অ্যাপ</h2><span class="tag">শর্টকাট</span></div>
+    <div class="appgrid">
+      <button class="appcard" id="dialBtn"><span class="appicon">☎</span><b>Dial</b><small>অ্যাপ খুলুন</small></button>
+      <button class="appcard" id="brilliantBtn"><span class="appicon">◉</span><b>Brilliant Connect</b><small>অ্যাপ খুলুন</small></button>
+    </div>
+    <p class="hint">শর্টকাট চালু করতে সেটিংসে সংশ্লিষ্ট অ্যাপের Android package ID যোগ করতে হবে।</p>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><h2>My Voice Studio</h2><span class="tag green">OFFLINE</span></div>
+    <div class="panel recorder">
+      <div class="miccircle">🎙</div>
+      <h3 id="recordState">নতুন অডিও রেকর্ড করো</h3>
+      <p id="recordHelp">মাইক্রোফোনের অনুমতি দিলে রেকর্ডিং শুরু হবে।</p>
+      <div class="controls">
+        <button class="primary" id="recordBtn">● রেকর্ড শুরু</button>
+        <button class="secondary" id="stopRecordBtn" disabled>■ রেকর্ড বন্ধ</button>
+      </div>
+      <div class="timer" id="timer">00:00</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sectionhead"><h2>আমার রেকর্ডিং</h2><span class="count" id="recordCount">0</span></div>
+    <div id="recordings" class="recordings"><div class="empty">এখনো কোনো রেকর্ডিং নেই। প্রথম অডিওটি রেকর্ড করো।</div></div>
+  </section>
+  <section class="section">
+    <div class="notice"><b>কলের অডিও সম্পর্কে</b><p>এই সংস্করণে Play/Stop ফোনের স্পিকারে অডিও চালায়। Dial বা Brilliant Connect-এর চলমান কলে অডিও পাঠায় না। কলের অপর প্রান্তে গান শোনাতে হলে সংশ্লিষ্ট সেবার অনুমোদিত সুবিধা এবং অপর পক্ষের সম্মতি প্রয়োজন।</p></div>
+  </section>
+</main>
+<div class="modal hidden" id="settingsModal">
+ <div class="sheet">
+  <div class="sheethead"><h2>সেটিংস</h2><button class="iconbtn" id="settingsClose">✕</button></div>
+  <label>অ্যাপের নাম<input id="appNameInput" maxlength="36" value="Arafat Voice Caller"></label>
+  <label>Dial অ্যাপের package ID (ঐচ্ছিক)<input id="dialPackage" placeholder="যেমন: com.example.app"></label>
+  <label>Brilliant Connect package ID (ঐচ্ছিক)<input id="brilliantPackage" placeholder="যেমন: com.example.app"></label>
+  <p class="hint">Package ID না জানলে ফাঁকা রাখো। পরে সেটিংস থেকে পরিবর্তন করা যাবে।</p>
+  <button class="primary full" id="saveSettings">সেটিংস সংরক্ষণ</button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
