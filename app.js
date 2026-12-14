@@ -22,7 +22,13 @@ function openSettings(){$('appNameInput').value=localStorage.appName||'Arafat Vo
 $('settingsOpen').onclick=openSettings;$('settingsNav').onclick=openSettings;$('settingsClose').onclick=()=>$('settingsModal').classList.add('hidden');
 $('saveSettings').onclick=()=>{localStorage.appName=$('appNameInput').value.trim()||'Arafat Voice Caller';localStorage.dialPackage=$('dialPackage').value.trim()||'com.beint.dial';localStorage.brilliantPackage=$('brilliantPackage').value.trim()||'com.brilliant.connect.com.bd';applyName();$('settingsModal').classList.add('hidden');toast('সেটিংস সংরক্ষণ হয়েছে')};
 function applyName(){const n=localStorage.appName||'Arafat Voice Caller';$('brandTitle').textContent=n;document.title=n}
-function launch(packageId,label){if(!packageId){toast(`${label}: package ID সেটিংসে যোগ করো`);openSettings();return}location.href=`intent:#Intent;package=${encodeURIComponent(packageId)};end`}
+function launch(packageId,label){
+  if(!packageId){toast(`${label}: package ID সেটিংসে যোগ করো`);openSettings();return}
+  const a=document.createElement('a');
+  a.href=`intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${packageId};end`;
+  a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>toast(`${label} না খুললে Chrome-এ ওয়েবসাইটটি খুলে আবার চেষ্টা করো।`),1200);
+}
 $('dialBtn').onclick=()=>launch(localStorage.dialPackage,'Dial');$('brilliantBtn').onclick=()=>launch(localStorage.brilliantPackage,'Brilliant Connect');
 (async()=>{try{await openDB();applyName();await render()}catch(e){toast('এই ব্রাউজারে লোকাল ডেটাবেস চালু হয়নি')}})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
